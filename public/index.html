@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camera Compare</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="top-nav" aria-label="Primary">
+        <a class="active" href="/">Compare</a>
+        <a href="/alternatives.html">Alternatives</a>
+      </nav>
+
+      <section class="search-band">
+        <div class="intro">
+          <p class="eyebrow">Camera comparison desk</p>
+          <h1>Pick two camera bodies and compare the decision, not just the spec sheet.</h1>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Comparison type">
+          <button type="button" class="active" data-mode="body">Camera bodies</button>
+          <button type="button" data-mode="kit">Camera + lens</button>
+          <button type="button" data-mode="lens">Lenses only</button>
+        </div>
+
+        <form id="compareForm" class="compare-form" autocomplete="off">
+          <div class="field-wrap">
+            <label for="leftInput">Camera A</label>
+            <div class="combo">
+              <input id="leftInput" name="left" type="search" placeholder="Canon EOS R5" />
+              <div id="leftMenu" class="menu" role="listbox"></div>
+            </div>
+          </div>
+
+          <div class="swap-mark">vs</div>
+
+          <div class="field-wrap">
+            <label for="rightInput">Camera B</label>
+            <div class="combo">
+              <input id="rightInput" name="right" type="search" placeholder="Sony a7R V" />
+              <div id="rightMenu" class="menu" role="listbox"></div>
+            </div>
+          </div>
+
+          <button id="compareBtn" type="submit" disabled>
+            <span>Compare</span>
+          </button>
+
+          <div class="field-wrap lens-field hidden">
+            <label for="leftLensInput">Lens for Camera A</label>
+            <div class="combo">
+              <input id="leftLensInput" name="leftLens" type="search" placeholder="RF 24-105mm f/4L" />
+              <div id="leftLensMenu" class="menu" role="listbox"></div>
+            </div>
+          </div>
+
+          <div class="lens-spacer hidden"></div>
+
+          <div class="field-wrap lens-field hidden">
+            <label for="rightLensInput">Lens for Camera B</label>
+            <div class="combo">
+              <input id="rightLensInput" name="rightLens" type="search" placeholder="FE 24-105mm f/4 G" />
+              <div id="rightLensMenu" class="menu" role="listbox"></div>
+            </div>
+          </div>
+
+          <div class="price-fields">
+            <label for="leftPriceInput">Your price A</label>
+            <input id="leftPriceInput" type="number" min="0" inputmode="decimal" placeholder="1200" />
+          </div>
+
+          <div class="price-fields">
+            <label for="rightPriceInput">Your price B</label>
+            <input id="rightPriceInput" type="number" min="0" inputmode="decimal" placeholder="1500" />
+          </div>
+        </form>
+
+        <div class="quick-actions">
+          <button id="addShortlistBtn" type="button" disabled>Add selected to shortlist</button>
+          <button id="copyLinkBtn" type="button">Copy comparison link</button>
+        </div>
+
+        <div class="source-row">
+          <span>Autocomplete: Versus product search</span>
+          <span>Samples: Flickr public feed</span>
+          <span>Price rankings use local estimates unless you add a budget</span>
+        </div>
+      </section>
+
+      <section id="status" class="status hidden"></section>
+
+      <section id="results" class="results hidden">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">Result</p>
+            <h2 id="comparisonTitle"></h2>
+            <p id="comparisonDescription"></p>
+          </div>
+          <a id="versusLink" target="_blank" rel="noreferrer">Open on Versus</a>
+        </div>
+
+        <div class="decision-strip">
+          <div>
+            <p class="eyebrow">Quick read</p>
+            <h3 id="verdict"></h3>
+          </div>
+        </div>
+
+        <section class="panel insight-panel">
+          <div class="panel-head">
+            <p class="eyebrow">Use-case score</p>
+            <h3>Weight the comparison around how you shoot</h3>
+          </div>
+          <div id="useCaseControls" class="use-case-controls"></div>
+          <div id="useCaseResult" class="use-case-result"></div>
+          <div id="compatibilityNotes" class="compatibility-notes"></div>
+        </section>
+
+        <div class="comparison-layout">
+          <section class="panel board-panel">
+            <div class="panel-head">
+              <p class="eyebrow">Practical side by side</p>
+              <h3>Everything worth scanning first</h3>
+            </div>
+            <div id="comparisonBoard" class="duel-board"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <p class="eyebrow">Common rivals</p>
+              <h3>Nearby alternatives from Versus</h3>
+            </div>
+            <div id="rivals" class="rivals"></div>
+          </section>
+        </div>
+
+        <section class="samples-section">
+          <div class="panel-head">
+            <p class="eyebrow">Sample images</p>
+            <h3 id="sampleHeading">Public images tagged with each camera model</h3>
+          </div>
+          <div id="sampleImages" class="sample-dock"></div>
+        </section>
+      </section>
+
+      <aside id="shortlist" class="shortlist" aria-label="Shortlist"></aside>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

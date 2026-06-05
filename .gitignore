@@ -1,0 +1,11 @@
+node_modules/
+.vercel/
+.env
+.env.*
+npm-debug.log*
+playwright-report/
+test-results/
+*-screenshot*.png
+audit-*.png
+/*.png
+*.tmp

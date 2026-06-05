@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camera Alternatives</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/">Compare</a>
+        <a class="active" href="/alternatives.html">Alternatives</a>
+      </nav>
+
+      <section class="search-band alt-page">
+        <div class="intro">
+          <p class="eyebrow">Alternative finder</p>
+          <h1>Pick one camera, lens, or kit context and find better-fitting options.</h1>
+        </div>
+
+        <section class="finder-panel" aria-labelledby="finderTitle">
+          <div class="panel-head">
+            <p class="eyebrow">Recommendation desk</p>
+            <h2 id="finderTitle">Rank alternatives by specs, price, or both</h2>
+          </div>
+
+          <form id="recommendForm" class="recommend-form" autocomplete="off">
+            <div class="field-wrap">
+              <label for="recTypeInput">Item type</label>
+              <select id="recTypeInput">
+                <option value="camera">Camera</option>
+                <option value="camera_lens">Lens</option>
+                <option value="kit">Camera + lens</option>
+              </select>
+            </div>
+
+            <div class="field-wrap">
+              <label for="recItemInput">Camera or lens</label>
+              <div class="combo">
+                <input id="recItemInput" type="search" placeholder="Sony Alpha 7 IV" />
+                <div id="recItemMenu" class="menu" role="listbox"></div>
+              </div>
+            </div>
+
+            <div class="field-wrap rec-lens-field hidden">
+              <label for="recLensInput">Lens context</label>
+              <div class="combo">
+                <input id="recLensInput" type="search" placeholder="FE 24-105mm f/4 G" />
+                <div id="recLensMenu" class="menu" role="listbox"></div>
+              </div>
+            </div>
+
+            <div class="field-wrap">
+              <label for="budgetInput">Budget</label>
+              <input id="budgetInput" type="number" min="0" inputmode="decimal" placeholder="1800" />
+            </div>
+
+            <div class="field-wrap">
+              <label for="minScoreInput">Min score</label>
+              <input id="minScoreInput" type="number" min="0" inputmode="numeric" placeholder="1800" />
+            </div>
+
+            <div class="field-wrap">
+              <label for="mountInput">Mount filter</label>
+              <input id="mountInput" type="search" placeholder="Canon RF" />
+            </div>
+
+            <button id="recommendBtn" type="submit" disabled>Find alternatives</button>
+          </form>
+
+          <div id="recommendStatus" class="mini-status hidden"></div>
+          <div id="recommendations" class="recommendations hidden"></div>
+        </section>
+
+        <div class="source-row">
+          <span>Autocomplete: Versus product search</span>
+          <span>Alternatives: specs, estimated price, and blended value</span>
+          <span>Use a budget for stronger price ranking</span>
+        </div>
+      </section>
+
+      <aside id="shortlist" class="shortlist" aria-label="Shortlist"></aside>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
